@@ -1,0 +1,138 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "UltimateGuiMenu"
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Основной фрейм
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 320, 0, 400)
+mainFrame.Position = UDim2.new(0, 10, 0, 10)
+mainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+mainFrame.BorderColor3 = Color3.fromRGB(255, 50, 50)
+mainFrame.BorderSizePixel = 2
+mainFrame.Parent = gui
+
+-- Заголовок
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 30)
+title.Position = UDim2.new(0, 0, 0, 0)
+title.Text = "🔥 How to get gui"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+title.Font = Enum.Font.SourceSansBold
+title.Parent = mainFrame
+
+-- Функция копирования в буфер
+local function copyToClipboard(text)
+    pcall(function()
+        setclipboard(tostring(text))
+    end)
+end
+
+-- Сообщение 1
+local message1 = Instance.new("TextLabel")
+message1.Size = UDim2.new(0.9, 0, 0, 30)
+message1.Position = UDim2.new(0.05, 0, 0.1, 0)
+message1.Text = "1. jjdhdhdb my discord"
+message1.TextColor3 = Color3.fromRGB(255, 255, 255)
+message1.BackgroundTransparency = 1
+message1.Font = Enum.Font.SourceSans
+message1.Parent = mainFrame
+
+local copyBtn1 = Instance.new("TextButton")
+copyBtn1.Size = UDim2.new(0.9, 0, 0, 25)
+copyBtn1.Position = UDim2.new(0.05, 0, 0.15, 0)
+copyBtn1.Text = "COPY"
+copyBtn1.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+copyBtn1.TextColor3 = Color3.fromRGB(255, 255, 255)
+copyBtn1.Parent = mainFrame
+
+copyBtn1.MouseButton1Click:Connect(function()
+    copyToClipboard("jjdhdhdb my discord")
+    copyBtn1.Text = "COPIED!"
+    wait(1)
+    copyBtn1.Text = "COPY"
+end)
+
+-- Сообщение 2
+local message2 = Instance.new("TextLabel")
+message2.Size = UDim2.new(0.9, 0, 0, 30)
+message2.Position = UDim2.new(0.05, 0, 0.25, 0)
+message2.Text = "2. Join to my discord"
+message2.TextColor3 = Color3.fromRGB(255, 255, 255)
+message2.BackgroundTransparency = 1
+message2.Parent = mainFrame
+
+local copyBtn2 = Instance.new("TextButton")
+copyBtn2.Size = UDim2.new(0.9, 0, 0, 25)
+copyBtn2.Position = UDim2.new(0.05, 0, 0.3, 0)
+copyBtn2.Text = "COPY"
+copyBtn2.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+copyBtn2.TextColor3 = Color3.fromRGB(255, 255, 255)
+copyBtn2.Parent = mainFrame
+
+copyBtn2.MouseButton1Click:Connect(function()
+    copyToClipboard("https://discord.gg/gpshdNYY")
+    copyBtn2.Text = "COPIED!"
+    wait(1)
+    copyBtn2.Text = "COPY"
+end)
+
+-- Сообщение 3
+local message3 = Instance.new("TextLabel")
+message3.Size = UDim2.new(0.9, 0, 0, 30)
+message3.Position = UDim2.new(0.05, 0, 0.4, 0)
+message3.Text = "3. This my gui"
+message3.TextColor3 = Color3.fromRGB(255, 255, 255)
+message3.BackgroundTransparency = 1
+message3.Parent = mainFrame
+
+local copyBtn3 = Instance.new("TextButton")
+copyBtn3.Size = UDim2.new(0.9, 0, 0, 25)
+copyBtn3.Position = UDim2.new(0.05, 0, 0.45, 0)
+copyBtn3.Text = "GUI"
+copyBtn3.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+copyBtn3.TextColor3 = Color3.fromRGB(255, 255, 255)
+copyBtn3.Parent = mainFrame
+
+copyBtn3.MouseButton1Click:Connect(function()
+    copyToClipboard("loadstring(game:HttpGet('https://raw.githubusercontent.com/Botsupport-cpu/Ui/refs/heads/main/U'))()")
+    copyBtn3.Text = "COPIED!"
+    wait(1)
+    copyBtn3.Text = "GUI"
+end)
+
+-- Никнейм
+local nickname = Instance.new("TextLabel")
+nickname.Size = UDim2.new(0.9, 0, 0, 30)
+nickname.Position = UDim2.new(0.05, 0, 0.55, 0)
+nickname.Text = "My nickname: ahahahqwerg"
+nickname.TextColor3 = Color3.fromRGB(0, 255, 255)
+nickname.BackgroundTransparency = 1
+nickname.Font = Enum.Font.SourceSansBold
+nickname.Parent = mainFrame
+
+-- Кнопка закрытия
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0.9, 0, 0, 25)
+closeBtn.Position = UDim2.new(0.05, 0, 0.65, 0)
+closeBtn.Text = "CLOSE MENU"
+closeBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeBtn.Parent = mainFrame
+
+closeBtn.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+-- Авто-скрытие при детекте
+spawn(function()
+    while wait(5) do
+        if math.random(1, 100) > 70 then
+            mainFrame.Visible = not mainFrame.Visible
+            wait(0.3)
+            mainFrame.Visible = not mainFrame.Visible
+        end
+    end
+end)
